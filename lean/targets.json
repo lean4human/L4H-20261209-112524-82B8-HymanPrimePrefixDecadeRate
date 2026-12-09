@@ -24,6 +24,30 @@
           "value": "90 个前缀各有一个非零系数，给出十进制幂端点处余下偏差的精确一阶大小。前导数字频率会随截点的有效数而变化，因此取哪些截点会影响极限。"
         }
       },
+      "review": {
+        "boundary_cases": "The block bounds include 10 and 99. A one-digit prime can appear in the denominator and fails the numerator guard. For j = 0 the initial ratio is irrelevant to the eventual equivalence.",
+        "correspondence": {
+          "conclusion": "For each permitted prefix the explicit coefficient is nonzero and the absolute deviation from 1/90 is asymptotically equivalent to its absolute value divided by the exponent.",
+          "correspondence": "The length guard and high-digit extraction match the numerator in the README. PrimeCounting matches the inclusive total. The coefficient formula, both conjuncts, the power sequence and the natural atTop filter reproduce the README's mathematical statement.",
+          "definitions": "The numerator counts primes with an existing two-digit decimal prefix of numeric value a, and the denominator counts every prime through the same inclusive cutoff.",
+          "hypotheses": "The prefix is a natural number from 10 through 99. The cutoffs are powers of ten with natural exponents. Hyman's printed first question leaves the sampling sequence implicit.",
+          "reviewer": "site-review-BuegKFdjlQXB7ucUNgUhdDPBI_FhtHSuna5ssUhkQxM",
+          "scope": "This is the declared length-two endpoint specialization of item 4's first question. Hyman gives the one-digit endpoint law. TrureTuring supplies the two-digit coefficient and exact endpoint rate. Item 4 separately asks about optimal detection bases.",
+          "source_statement": "Hyman v1, §6.1 item 4 first question, p. 22, asks for the convergence rate for the first two digits of primes. The frozen README specializes that question to the decade sequence of the one-digit Corollary 2.2."
+        },
+        "dependencies": "The frozen proposition imports Mathlib for decimal digits, inclusive prime counting, real logarithms, and asymptotic equivalence. The proof adapter separately imports the TrureTuring endpoint result.",
+        "domains": "The block and exponent are naturals. Cutoffs and count ratios are real, with the floor sending each cutoff to the upper natural bound for prime enumeration.",
+        "evidence": {
+          "audit_sha256": "51a24640a2630c85edb9fb6e09a25b1f0f86a004bb3e76bc8c0fd5f7645bebbd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "798be8e7029b1ceca846a0fc4e2f320eab0a1560ae5b8a7315cd1ec2d206baed"
+        },
+        "nonvacuity": "All 90 prefix inputs are present. The prime count is positive for each j ≥ 1 and nonvanishing of each c_a is an explicit obligation that yields an eventually positive comparison term.",
+        "preparer": "site-publication-1f312673c84e125c0d957d9af81881759c46088f",
+        "reviewer": "site-review-BuegKFdjlQXB7ucUNgUhdDPBI_FhtHSuna5ssUhkQxM",
+        "source_sha256": "66e3eab79a22b1b71095019e0da1442de673c98c8f2b818dd9ad9254fa030eb1",
+        "target_digest": "18e82e757db7561277ecea64b5bf9dc751f67287911df7fdae93329d69549dbe"
+      },
       "source": {
         "authors": [
           "James M. Hyman"
@@ -34,7 +58,7 @@
         "revision": "1f312673c84e125c0d957d9af81881759c46088f",
         "sha256": "66e3eab79a22b1b71095019e0da1442de673c98c8f2b818dd9ad9254fa030eb1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "18e82e757db7561277ecea64b5bf9dc751f67287911df7fdae93329d69549dbe"
     }
   }

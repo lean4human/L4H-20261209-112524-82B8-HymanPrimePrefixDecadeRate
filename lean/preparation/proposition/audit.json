@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guards include 10 and 99. Blocks below 10 or at least 100 lie outside the length-two domain.",
+      "clause": "prefix-domain",
+      "conclusion": "Each of the 90 allowed prefixes receives its own coefficient and asymptotic equivalence in a single universal proposition.",
+      "definitions": "A leading decimal block of length two has a nonzero first digit, so its numeric value lies from ten through ninety-nine.",
+      "dependencies": "The natural order and decimal positional representation suffice for the domain. The frozen target imports these through Mathlib.",
+      "hypotheses": "The bounds 10 ≤ a and a < 100 are the only guards on the prefix parameter and represent the complete length-two domain.",
+      "nonvacuity": "The interval contains exactly 90 natural numbers, with examples given by the prefixes of the primes 11 and 97.",
+      "quantifiers": "The target quantifies universally over a natural decimal block before asserting both the nonvanishing and the rate for that block.",
+      "scope_and_credit": "Hyman asks about the first two digits in §6.1 item 4. The surrounding sentence introduces the broader block-length extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length two the drop count is zero, so the entire number is read. At length one the length guard fails.",
+      "clause": "leading-digits",
+      "conclusion": "A prime passes the filter exactly when its first two decimal digits form the integer a.",
+      "definitions": "Nat.digits lists digits from least to most significant. Dropping length minus two leaves the two highest digits in the order Nat.ofDigits expects.",
+      "dependencies": "Mathlib supplies Nat.digits and Nat.ofDigits for base ten. The length guard precedes interpretation of the retained digits.",
+      "hypotheses": "The length test requires two existing digits. The prime predicate and the upper cutoff are enforced by the surrounding Nat.primesLE filter.",
+      "nonvacuity": "For instance 113 passes the test for 11, and 7 has one digit and so fails the numerator test for every allowed prefix.",
+      "quantifiers": "For every candidate natural number p in the inclusive prime set, the same prefix predicate is evaluated with the fixed block a.",
+      "scope_and_credit": "Hyman's first question in §6.1 item 4 specifies the first two digits of primes. The manuscript gives their decimal interpretation explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integer prime cutoff the prime enters the denominator and enters the numerator exactly when its digits match. At 10^j for j ≥ 1 the cutoff is composite.",
+      "clause": "inclusive-counts",
+      "conclusion": "The real quotient is the number of matching primes through N divided by the number of all primes through N.",
+      "definitions": "For nonnegative N, p ≤ N is equivalent to p ≤ its natural floor. Nat.primesLE and Nat.primeCounting both include the bound.",
+      "dependencies": "Mathlib supplies the inclusive prime set, prime-counting function, natural floor, finite cardinals and real casts and division.",
+      "hypotheses": "The relevant cutoffs are real powers of ten with natural exponents, so the natural floor represents an exact nonnegative integer.",
+      "nonvacuity": "For every j ≥ 1, the denominator includes 2, 3, 5 and 7 and is positive. At j = 0 the zero denominator is outside the eventual statement.",
+      "quantifiers": "For each cutoff on the chosen sequence the counts range over all primes p through that cutoff, with the prefix filter on the numerator.",
+      "scope_and_credit": "Hyman's Theorem 2.1, p. 6, uses inclusive decimal prime counts. The frozen manuscript extends that convention to the two-digit numerator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index starts at zero in Lean. Positive exponents, where the prime-count denominator is positive, form an eventual tail.",
+      "clause": "decade-sequence-and-baseline",
+      "conclusion": "The left side is the absolute deviation of the inclusive two-digit prefix ratio from the uniform endpoint baseline.",
+      "definitions": "The sampled count ratio is centered at 1/90, the equal share among 90 length-two prefixes. Its deviation is measured in absolute value.",
+      "dependencies": "Real natural powers represent the paper's positive cutoffs. The frozen center and absolute value are ordinary real operations.",
+      "hypotheses": "Corollary 2.2 uses the sequence of exact decimal powers, whose cutoff significand is 1. The registered formulation adopts this sequence.",
+      "nonvacuity": "The powers of ten grow without bound and sample the start of every decade. The baseline 1/90 is strictly positive.",
+      "quantifiers": "For each allowed a the sampled sequence runs through natural exponents j with no extra free cutoff parameter.",
+      "scope_and_credit": "The sequence is drawn from Hyman's Corollary 2.2 for one digit. The two-digit baseline belongs to the registered analogue.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a = 99 the formula uses log 100, which is defined. The argument a + 1 is allowed to cross the upper prefix boundary.",
+      "clause": "coefficient",
+      "conclusion": "The coefficient in the rate is the explicitly stated signed value c_a, with its absolute value taken in the comparison function.",
+      "definitions": "The expression multiplies the entire bracket by 1/90 and divides the log difference by the natural logarithm of ten.",
+      "dependencies": "Mathlib provides natural logarithms as Real.log, real casts of the prefix, and the real arithmetic in the printed expression.",
+      "hypotheses": "For 10 ≤ a < 100 the two log arguments a and a + 1 are positive. The remaining log denominator is positive as well.",
+      "nonvacuity": "The bracket contains a genuine prefix-dependent log difference. The proposition separately requires that the resulting value be nonzero at every valid a.",
+      "quantifiers": "The coefficient is a specified real function of every allowed prefix a and is constant in the exponent j.",
+      "scope_and_credit": "The displayed length-two formula is the registered coefficient from TrureTuring. Hyman's Corollary 2.2 supplies the one-digit analogue.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coefficient at an allowed endpoint such as a = 10 or a = 99 would falsify the conjunction for that prefix.",
+      "clause": "nonzero-coefficient",
+      "conclusion": "The asserted nonzero coefficient gives a strictly positive absolute leading amplitude for the corresponding error term.",
+      "definitions": "The inequality compares the real coefficient defined by the logarithmic formula with the real number zero.",
+      "dependencies": "Real absolute value preserves nonvanishing and the natural cast of a positive exponent is positive in the real denominator.",
+      "hypotheses": "Only the length-two domain guards precede this conjunct. Nonvanishing is a proof obligation of the target.",
+      "nonvacuity": "For every positive j the comparison term |c_a|/j is positive once this conjunct holds, so the quotient interpretation applies eventually.",
+      "quantifiers": "Nonvanishing is required for each of the 90 allowed values of a as the first conjunct inside the universal scope.",
+      "scope_and_credit": "The frozen endpoint refinement requires nonvanishing for length two. TrureTuring's block theorem uses nonvanishing for every valid block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite initial values such as j = 0 do not affect Filter.atTop. The statement asks for a limit along the decade sequence.",
+      "clause": "asymptotic-equivalence",
+      "conclusion": "The magnitude of the centered ratio divided by |c_a|/j tends to one. This is the affirmative exact first-order rate asserted by the target.",
+      "definitions": "Mathlib's asymptotic equivalent relation at Filter.atTop expresses quotient convergence to one for this eventually nonzero comparison function.",
+      "dependencies": "The target uses Mathlib's Asymptotics.IsEquivalent for real-valued sequences and Filter.atTop on the natural exponent.",
+      "hypotheses": "The earlier conjunct provides c_a ≠ 0 and eventually j ≥ 1. These give the eventual nonvanishing needed for the quotient formulation.",
+      "nonvacuity": "The strictly positive comparison term fixes the leading magnitude. The ratio tends to 1/90 and its deviations have the specified order.",
+      "quantifiers": "The equivalence is asserted for every fixed permitted block as j tends to infinity through natural numbers.",
+      "scope_and_credit": "Hyman's question motivates the endpoint specialization. The exact all-primes absolute equivalence is the later TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "798be8e7029b1ceca846a0fc4e2f320eab0a1560ae5b8a7315cd1ec2d206baed",
+  "repository": "lean4human/L4H-20261209-112524-82B8-HymanPrimePrefixDecadeRate",
+  "reviewer_operation": "site-review-BuegKFdjlQXB7ucUNgUhdDPBI_FhtHSuna5ssUhkQxM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Hyman v1 §6.1 item 4 first question asks for the convergence rate for the first two decimal digits of primes. The frozen README expressly chooses the decade sequence of Corollary 2.2 and an exact absolute error law. The correspondence covers all allowed blocks, the two-digit predicate, inclusive counts with all primes in the denominator, exact powers of ten, the 1/90 center, the explicit logarithmic coefficient, nonvanishing and the natural-index asymptotic equivalence. This accounts for the full frozen endpoint statement. The author discusses cutoff-dependent limiting laws in §1.3 and gives the one-digit endpoint law in Corollary 2.2. The exact two-digit coefficient and equivalence come from the later TrureTuring result. General-cutoff and longer-block statements and the separately posed base optimization lie beyond the registered endpoint proposition.",
+  "source_digest": "66e3eab79a22b1b71095019e0da1442de673c98c8f2b818dd9ad9254fa030eb1",
+  "target_id": "proposition"
+}

@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-112524-82B8-HymanPrimePrefixDecadeRate",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\pi(N)$ count all primes $p\\le N$. For $a\\in\\{10,\\ldots,99\\}$, let $\\pi_a(N)$ count those primes whose first two decimal digits form $a$.\n\nHyman asks for the convergence rate for two-digit prefixes. At the decade endpoints $N=10^j$, does every such $a$ have the exact rate\n$$\n\\left|\\frac{\\pi_a(10^j)}{\\pi(10^j)}-\\frac{1}{90}\\right|\n\\sim \\frac{|c_a|}{j}\\qquad(j\\to\\infty,\\ j\\in\\mathbb N)\n$$\nwith the nonzero coefficient\n$$\nc_a=\\frac{1}{90}\\left(2+\\frac19-\n\\frac{(a+1)\\log(a+1)-a\\log a}{\\log 10}\\right).\n$$",
+          "title": "Hyman’s convergence rate for the first two digits of primes at powers of ten",
+          "value": "The nonzero coefficient for each of the 90 prefixes gives an exact first-order size for the residual bias at powers of ten. The dependence of the digit frequencies on the cutoff’s significand explains why the endpoint sequence matters."
+        },
+        "zh": {
+          "statement": "记 $\\pi(N)$ 为所有满足 $p\\le N$ 的素数个数。对每个 $a\\in\\{10,\\ldots,99\\}$，记 $\\pi_a(N)$ 为其中十进制前两位组成 $a$ 的素数个数。\n\nHyman 问素数前两位数字的频率以多快的速度收敛。在十进制幂端点 $N=10^j$ 上，对每个这样的 $a$，是否都有精确渐近式\n$$\n\\left|\\frac{\\pi_a(10^j)}{\\pi(10^j)}-\\frac{1}{90}\\right|\n\\sim \\frac{|c_a|}{j}\\qquad(j\\to\\infty,\\ j\\in\\mathbb N)\n$$\n且系数为下列非零数？\n$$\nc_a=\\frac{1}{90}\\left(2+\\frac19-\n\\frac{(a+1)\\log(a+1)-a\\log a}{\\log 10}\\right).\n$$",
+          "title": "Hyman 的素数前两位数字在十进制幂端点的收敛速率问题",
+          "value": "90 个前缀各有一个非零系数，给出十进制幂端点处余下偏差的精确一阶大小。前导数字频率会随截点的有效数而变化，因此取哪些截点会影响极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "James M. Hyman"
+        ],
+        "locator": "§6.1, Open Problem 4, first question, p. 22. See §2.1, Theorem 2.1, p. 6 for the counting convention and §2.1, Corollary 2.2, p. 8 for the one-digit endpoint law.",
+        "path": "README.md",
+        "prior_credit": "Hyman asks the two-digit question in v1. His §1.3 credits Ohkubo and Strauch with the cutoff-dependent limit family for arbitrary leading blocks and an error estimate of order 1/log p_n. Hyman’s Corollary 2.2 treats the one-digit endpoint coefficient. TrureTuring records an exact absolute equivalent at powers of ten with an explicit nonzero coefficient, specialized here to length two.",
+        "revision": "1f312673c84e125c0d957d9af81881759c46088f",
+        "sha256": "66e3eab79a22b1b71095019e0da1442de673c98c8f2b818dd9ad9254fa030eb1"
+      },
+      "state": "preparing",
+      "target_digest": "18e82e757db7561277ecea64b5bf9dc751f67287911df7fdae93329d69549dbe"
+    }
+  }
 }

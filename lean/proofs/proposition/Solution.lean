@@ -12,10 +12,13 @@ theorem wishpool_solution : wishpool_target_prop := by
     norm_num [b, Hyman.DecimalBlock.δ]
   have hCoefficient : b.prefixCoefficient 1 = hymanPrefixCoefficient a := by
     rw [b.coefficient_one, hBaseline] <;> norm_num [b, Hyman.A, hymanPrefixCoefficient]
+  have hRatio (N : ℝ) : b.primeRatio N = hymanPrefixRatio a N := by
+    unfold Hyman.DecimalBlock.primeRatio Hyman.DecimalBlock.primeCount hymanPrefixRatio
+    refine congrArg
+      (fun primes : Finset ℕ ↦ (primes.card : ℝ) / (Nat.primeCounting ⌊N⌋₊ : ℝ)) ?_
+    exact Finset.filter_congr (fun _ _ ↦ Iff.rfl)
   constructor
   · rw [← hCoefficient]
     exact b.coefficient_one_ne_zero
-  · have hRate := b.primeRatio_absolute_decade_equivalent
-    rw [hBaseline, hCoefficient] at hRate
-    simpa only [Hyman.DecimalBlock.primeRatio, Hyman.DecimalBlock.primeCount,
-      Hyman.DecimalBlock.HasPrefix, b, hymanPrefixRatio, hymanHasPrefix] using hRate
+  · simpa only [hRatio, hBaseline, hCoefficient] using
+      b.primeRatio_absolute_decade_equivalent
